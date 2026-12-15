@@ -7,9 +7,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        lime: '#C3FF00',
+        'lime': {
+          400: '#C3FF00',
+          500: '#B8FF00',
+          600: '#A8F000',
+        },
       },
     },
   },
   plugins: [],
 }
+

@@ -1,8 +1,6 @@
 export default function AgeVerification() {
   const handleYes = () => {
-    // Guardar en localStorage que el usuario verificó edad
     localStorage.setItem('ageVerified', 'true');
-    // Redirigir o mostrar contenido
     window.location.href = 'https://www.icgbet.com';
   };
 
@@ -12,7 +10,7 @@ export default function AgeVerification() {
 
   return (
     <div
-      className="min-h-screen w-full flex flex-col items-center justify-center px-4 md:px-0"
+      className="min-h-screen w-full flex items-center justify-center p-4"
       style={{
         backgroundImage: 'url(/igcbet-fondo-movil.webp)',
         backgroundSize: 'cover',
@@ -20,74 +18,75 @@ export default function AgeVerification() {
         backgroundAttachment: 'fixed',
       }}
     >
-      {/* Cambiar fondo en desktop */}
       <style>{`
         @media (min-width: 1024px) {
-          body {
+          #bg-container {
             background-image: url('/igcbet-fondo-escritorio.webp') !important;
           }
         }
       `}</style>
 
-      {/* Card contenedor */}
-      <div className="w-full max-w-md md:max-w-lg bg-black bg-opacity-40 border-2 border-lime rounded-3xl p-6 md:p-8 backdrop-blur-sm flex flex-col gap-6">
+      {/* Contenedor principal con 4 divs */}
+      <div id="bg-container" className="w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl">
         
-        {/* Header: Logo y sello 18+ */}
-        <div className="flex justify-between items-start gap-4">
+        {/* DIV 1: Header Logo + Sello 18 - Verde apagadito */}
+        <div className="bg-green-900 bg-opacity-40 px-6 md:px-8 py-6 md:py-8 flex justify-between items-center">
           <img
             src="/igcbet-logo.png"
             alt="iGCBET Logo"
-            className="h-12 md:h-14 w-auto"
+            className="h-14 md:h-16 w-auto"
           />
-          <div className="bg-black bg-opacity-60 border-2 border-white rounded-full w-16 h-16 flex items-center justify-center flex-shrink-0">
-            <span className="text-white font-bold text-lg">18+</span>
+          <div className="bg-black bg-opacity-60 border-2 border-white rounded-full w-16 h-16 md:w-20 md:h-20 flex items-center justify-center flex-shrink-0">
+            <span className="text-white font-bold text-lg md:text-2xl">18+</span>
           </div>
         </div>
 
-        {/* Imagen cabecera multideporte */}
-        <div className="w-full rounded-xl overflow-hidden border-2 border-lime">
+        {/* DIV 2: Banner Multideporte */}
+        <div className="w-full overflow-hidden">
           <img
             src="/igcbet-cabecera-multideporte.webp"
             alt="Multideporte"
-            className="w-full h-auto"
+            className="w-full h-auto block"
           />
         </div>
 
-        {/* Título */}
-        <div className="text-center">
-          <h1 className="text-white text-3xl md:text-4xl font-bold">
-            ¿Tienes <span className="text-lime">18 años</span>
-            <br />o más?
-          </h1>
+        {/* DIV 3: Texto + Botones - Verde oscuro */}
+        <div className="bg-green-950 bg-opacity-50 px-6 md:px-8 py-8 md:py-10 flex flex-col gap-6">
+          <div className="text-center">
+            <h1 className="text-white text-2xl md:text-3xl lg:text-4xl font-bold leading-tight">
+              ¿Tienes <span className="text-lime-400">18 años</span>
+              <br />
+              o más?
+            </h1>
+          </div>
+
+          {/* Botón Sí - Verde Kaki */}
+          <button
+            onClick={handleYes}
+            className="w-full bg-lime-500 hover:bg-lime-600 text-black font-bold text-base md:text-lg py-4 px-6 rounded-lg transition-colors duration-200"
+          >
+            Sí, tengo 18 años o más
+          </button>
+
+          {/* Botón Salir - Sin background, centrado */}
+          <button
+            onClick={handleExit}
+            className="w-full text-white font-semibold text-base md:text-lg py-3 px-6 hover:text-lime-400 transition-colors duration-200"
+          >
+            Salir
+          </button>
         </div>
 
-        {/* Botón principal */}
-        <button
-          onClick={handleYes}
-          className="w-full bg-lime text-black font-bold text-lg md:text-xl py-4 px-6 rounded-full hover:bg-lime hover:opacity-90 transition-all duration-200 flex items-center justify-center gap-2 group"
-        >
-          Sí, tengo 18 años o más
-          <span className="group-hover:translate-x-1 transition-transform">→</span>
-        </button>
-
-        {/* Botón Salir */}
-        <button
-          onClick={handleExit}
-          className="w-full text-white font-semibold text-lg py-3 px-6 rounded-full border-2 border-white hover:bg-white hover:bg-opacity-10 transition-all duration-200"
-        >
-          Salir
-        </button>
-
-        {/* Footer: Disclaimer */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm md:text-base border-t-2 border-white border-opacity-20 pt-6">
-          <div className="flex items-center gap-2">
+        {/* DIV 4: Juego Responsable - Verde casi negro */}
+        <div className="bg-green-950 bg-opacity-80 px-6 md:px-8 py-6 md:py-8 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+          <div className="flex-shrink-0">
             <img
               src="/igcbet-juego-responsable.png"
               alt="Juego Responsable"
-              className="h-8 md:h-10 w-auto"
+              className="h-12 md:h-14 w-auto"
             />
           </div>
-          <p className="text-white text-opacity-80">
+          <p className="text-white text-sm md:text-base text-center md:text-left">
             Juega con responsabilidad. Al continuar, declaras tener 18 años o más.
           </p>
         </div>
@@ -95,3 +94,4 @@ export default function AgeVerification() {
     </div>
   );
 }
+
