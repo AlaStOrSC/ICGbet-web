@@ -68,8 +68,8 @@ function App() {
         </div>
 
         {/* Div 5 - Juego Responsable */}
-        <div style={{backgroundColor: 'rgba(0, 0, 0, 0.5)', padding: '16px 24px', borderTop: '2px solid #90EE90', display: 'flex', alignItems: 'flex-start', gap: '12px'}}>
-          <img src="/igcbet-juego-responsable.png" alt="Juego Responsable" style={{maxWidth: '40px', height: '40px', objectFit: 'contain', flexShrink: 0, marginTop: '2px'}} />
+        <div style={{backgroundColor: 'rgba(0, 0, 0, 0.5)', padding: '16px 24px', borderTop: '2px solid #90EE90', display: 'flex', alignItems: 'center', gap: '12px'}}>
+          <img src="/igcbet-juego-responsable.png" alt="Juego Responsable" style={{maxWidth: '30px', height: '30px', objectFit: 'contain', flexShrink: 0}} />
           <div style={{display: 'flex', flexDirection: 'column', gap: '4px', flex: 1}}>
             <span style={{color: 'white', fontFamily: "'Google Sans', sans-serif", fontSize: '14px', fontWeight: 'bold'}}>
               Juega con responsabilidad
