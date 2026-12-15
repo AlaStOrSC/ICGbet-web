@@ -5,7 +5,7 @@ function App() {
         <div className="flex flex-col gap-0" style={{padding: '0px'}}>
         {/* Div 1 - Logo + Sello 18 */}
         <div className="flex items-center justify-between px-3 gap-4" style={{height: '80px', borderBottom: '2px solid #90EE90', minWidth: '0', paddingTop: '16px', paddingBottom: '16px'}}>
-          <img src="/igcbet-logo.png" alt="IGCBet Logo" style={{maxWidth: '30%', maxHeight: '100%', objectFit: 'contain', marginLeft: '26px', flexShrink: 0}} />
+          <img src="/LogoSmall-500x500_short.png" alt="IGCBet Logo" style={{maxWidth: '30%', maxHeight: '100%', objectFit: 'contain', marginLeft: '26px', flexShrink: 0}} />
           <img src="/igcbet-sello-18.png" alt="Sello 18+" style={{maxWidth: '10%', maxHeight: '48px', objectFit: 'contain', marginRight: '26px', flexShrink: 0}} />
         </div>
         
