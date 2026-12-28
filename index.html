@@ -8,9 +8,39 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans&display=swap" rel="stylesheet" />
     <title>icgbet-web</title>
+    <!-- Facebook Pixel -->
+    <script>
+      (function (w, d) {
+        if (!w.fbq) {
+          const pixel = function () {
+            if (pixel.callMethod) {
+              pixel.callMethod.apply(pixel, arguments);
+            } else {
+              pixel.queue.push(arguments);
+            }
+          };
+
+          w.fbq = w._fbq = pixel;
+          pixel.push = pixel;
+          pixel.queue = [];
+          pixel.loaded = true;
+          pixel.version = '2.0';
+
+          const script = d.createElement('script');
+          script.async = true;
+          script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+          d.head.appendChild(script);
+        }
+
+        w.fbq('init', '1670667271473377');
+        w.fbq('trackSingle', '1670667271473377', 'PageView');
+      })(window, document);
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <!-- RedTrack Script -->
+    <script src="https://trk.igcplay.live/track.js?rtkcmpid=6b2bb4d7292bf87069d45767"></script>
   </body>
 </html>
