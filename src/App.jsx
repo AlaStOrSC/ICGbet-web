@@ -25,10 +25,26 @@ function App() {
         <div className="flex flex-col items-center justify-center gap-4" style={{padding: '20px 24px'}}>
           {/* Botón SÍ, tengo 18 años o más */}
           <button onClick={() => {
-            const clickId = window.rtkClicks ? window.rtkClicks.getClickId() : '';
+            let clickId = '';
+            
+            // Buscar en localStorage (donde RedTrack típicamente lo guarda)
+            clickId = localStorage.getItem('rtk_clickid') || 
+                     localStorage.getItem('clickid') ||
+                     sessionStorage.getItem('rtk_clickid') ||
+                     '';
+            
+            // Si no hay clickid en storage, buscar en parámetros de URL
+            if (!clickId) {
+              const params = new URLSearchParams(window.location.search);
+              clickId = params.get('rtk_clickid') || 
+                       params.get('clickid') || 
+                       params.get('fbclid') || 
+                       '';
+            }
+            
             const url = clickId 
               ? `https://trk.igcplay.live/click?clickid=${clickId}`
-              : `https://trk.igcplay.live/click`;
+              : 'https://trk.igcplay.live/click';
             window.location.href = url;
           }} style={{
             width: '100%',
