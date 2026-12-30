@@ -24,7 +24,13 @@ function App() {
         {/* Div 4 - Botones */}
         <div className="flex flex-col items-center justify-center gap-4" style={{padding: '20px 24px'}}>
           {/* Botón SÍ, tengo 18 años o más */}
-          <button onClick={() => window.location.href = 'https://trk.igcplay.live/click'} style={{
+          <button onClick={() => {
+            const clickId = window.rtkClicks ? window.rtkClicks.getClickId() : '';
+            const url = clickId 
+              ? `https://trk.igcplay.live/click?clickid=${clickId}`
+              : `https://trk.igcplay.live/click`;
+            window.location.href = url;
+          }} style={{
             width: '100%',
             height: '56px',
             backgroundColor: '#CCFF00',
