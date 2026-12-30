@@ -27,18 +27,21 @@ function App() {
           <button onClick={() => {
             let clickId = '';
             
-            // Buscar en localStorage (donde RedTrack típicamente lo guarda)
-            clickId = localStorage.getItem('rtk_clickid') || 
-                     localStorage.getItem('clickid') ||
-                     sessionStorage.getItem('rtk_clickid') ||
-                     '';
+            // RedTrack típicamente guarda el clickid en window.rtk o window.rtkLib
+            if (window.rtk && window.rtk.clickId) {
+              clickId = window.rtk.clickId;
+            } else if (window.rtkLib && window.rtkLib.clickId) {
+              clickId = window.rtkLib.clickId;
+            } else if (window.rtk && typeof window.rtk === 'object') {
+              // Buscar en propiedades de window.rtk
+              clickId = window.rtk.cid || window.rtk.id || '';
+            }
             
-            // Si no hay clickid en storage, buscar en parámetros de URL
+            // Fallback: buscar en localStorage
             if (!clickId) {
-              const params = new URLSearchParams(window.location.search);
-              clickId = params.get('rtk_clickid') || 
-                       params.get('clickid') || 
-                       params.get('fbclid') || 
+              clickId = localStorage.getItem('rtk_clickid') || 
+                       localStorage.getItem('clickid') ||
+                       sessionStorage.getItem('rtk_clickid') ||
                        '';
             }
             
