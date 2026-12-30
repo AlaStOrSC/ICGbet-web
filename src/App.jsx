@@ -27,22 +27,9 @@ function App() {
           <button onClick={() => {
             let clickId = '';
             
-            // RedTrack típicamente guarda el clickid en window.rtk o window.rtkLib
-            if (window.rtk && window.rtk.clickId) {
-              clickId = window.rtk.clickId;
-            } else if (window.rtkLib && window.rtkLib.clickId) {
-              clickId = window.rtkLib.clickId;
-            } else if (window.rtk && typeof window.rtk === 'object') {
-              // Buscar en propiedades de window.rtk
-              clickId = window.rtk.cid || window.rtk.id || '';
-            }
-            
-            // Fallback: buscar en localStorage
-            if (!clickId) {
-              clickId = localStorage.getItem('rtk_clickid') || 
-                       localStorage.getItem('clickid') ||
-                       sessionStorage.getItem('rtk_clickid') ||
-                       '';
+            // RedTrack expone la función rtkClickID() para obtener el clickid actual
+            if (typeof window.rtkClickID === 'function') {
+              clickId = window.rtkClickID() || '';
             }
             
             const url = clickId 
