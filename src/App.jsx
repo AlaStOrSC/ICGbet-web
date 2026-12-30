@@ -23,20 +23,8 @@ function App() {
         
         {/* Div 4 - Botones */}
         <div className="flex flex-col items-center justify-center gap-4" style={{padding: '20px 24px'}}>
-          {/* Botón SÍ, tengo 18 años o más */}
-          <button onClick={() => {
-            let clickId = '';
-            
-            // RedTrack expone la función rtkClickID() para obtener el clickid actual
-            if (typeof window.rtkClickID === 'function') {
-              clickId = window.rtkClickID() || '';
-            }
-            
-            const url = clickId 
-              ? `https://trk.igcplay.live/click?clickid=${clickId}`
-              : 'https://trk.igcplay.live/click';
-            window.location.href = url;
-          }} style={{
+          {/* Link SÍ, tengo 18 años o más - RedTrack lo interceptará automáticamente */}
+          <a href="https://trk.igcplay.live/click" style={{
             width: '100%',
             height: '56px',
             backgroundColor: '#CCFF00',
@@ -52,11 +40,12 @@ function App() {
             fontWeight: 'bold',
             color: 'black',
             cursor: 'pointer',
-            transition: 'all 0.3s ease'
+            transition: 'all 0.3s ease',
+            textDecoration: 'none'
           }}>
             <span>Sí, tengo 18 años o más</span>
             <span style={{fontSize: '20px'}}>→</span>
-          </button>
+          </a>
           
           {/* Botón Salir */}
           <button style={{
